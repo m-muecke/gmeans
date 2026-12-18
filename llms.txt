@@ -53,9 +53,9 @@ split, so a larger level such as `0.01` can work better.
 
 ## Related work
 
-- [mlr3cluster](https://mlr3cluster.mlr-org.com/): cluster analysis for
-  the mlr3 ecosystem, which provides G-means as the `clust.gmeans`
-  learner.
+- [mlr3cluster](https://CRAN.R-project.org/package=mlr3cluster): cluster
+  analysis for the mlr3 ecosystem, which provides G-means as the
+  `clust.gmeans` learner.
 - [nortest](https://CRAN.R-project.org/package=nortest): R package for
   testing the composite hypothesis of normality.
 
