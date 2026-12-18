@@ -5,12 +5,12 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/m-muecke/gmeans/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/m-muecke/gmeans/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/m-muecke/gmeans/graph/badge.svg)](https://app.codecov.io/gh/m-muecke/gmeans)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/gmeans)](https://CRAN.R-project.org/package=gmeans)
 [![R-universe
 version](https://m-muecke.r-universe.dev/gmeans/badges/version)](https://m-muecke.r-universe.dev/gmeans)
+[![R-CMD-check](https://github.com/m-muecke/gmeans/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/m-muecke/gmeans/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/m-muecke/gmeans/graph/badge.svg)](https://app.codecov.io/gh/m-muecke/gmeans)
 <!-- badges: end -->
 
 The aim of the package is to provide an implementation of the G-means
@@ -63,7 +63,7 @@ split, so a larger level such as `0.01` can work better.
 
 ## Related work
 
-- [mlr3cluster](https://mlr3cluster.mlr-org.com/): cluster analysis for
+- [mlr3cluster](https://CRAN.R-project.org/package=mlr3cluster): cluster analysis for
   the mlr3 ecosystem, which provides G-means as the `clust.gmeans`
   learner.
 - [nortest](https://CRAN.R-project.org/package=nortest): R package for
