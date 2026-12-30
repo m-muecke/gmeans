@@ -4,11 +4,11 @@
 (2003)](https://proceedings.neurips.cc/paper_files/paper/2003/file/234833147b97bb6aed53a8f4f1c7a7d8-Paper.pdf)
 evaluate G-means on synthetic data (their Table 1), study the
 statistical power of the split test (their Figure 3), and cluster two
-real datasets of handwritten digits. This article reruns these
-experiments with
-[`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md). The
-paper also compares G-means with X-means and the BIC and reports run
-times, which are left out here.
+real datasets of handwritten digits, Pendigits and MNIST. This article
+reruns these experiments with
+[`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md),
+except for MNIST. The paper also compares G-means with X-means and the
+BIC and reports run times, which are left out here.
 
 The defaults of
 [`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
@@ -137,19 +137,31 @@ In most settings
 finds about the true number of clusters, as in the paper. With five
 clusters in two dimensions, both the paper and
 [`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
-sometimes split the non-spherical clusters into many pieces.
+sometimes find far too many. The non-spherical shape is not the reason,
+since spherical clusters are split at least as often, and
+[`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md) does
+not split the true clusters when it is run on each of them alone. A
+likely reason is that k-means sometimes places a boundary through a
+cluster, which leaves pieces that are not Gaussian and are split
+further.
 
 With 80 clusters in 32 dimensions,
 [`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
 usually finds a few clusters too many (median 83), while the paper finds
 exactly 80. The mean in the table is closer to 80 only because one
 dataset stops at 2 clusters (see below), which also inflates the
-standard deviation. Each cluster here has only about 62 points. With so
-few points in so many dimensions, the two-center k-means of the split
-test can find a direction along which even a single Gaussian cluster
-looks like two, so the test splits Gaussian clusters more often than the
-level of 0.0001 suggests. With 80 clusters tested in every round, a few
-such splits add up.
+standard deviation. In many dimensions, the two-center k-means of the
+split test can find a direction along which even a single Gaussian
+cluster looks like two, so the test splits Gaussian clusters more often
+than the level of 0.0001 suggests. In a separate simulation of single
+clusters shaped like the ones here, it splits about 2% of them in 32
+dimensions, with 62 as well as with 250 points, but less than 0.1% in 8
+dimensions with 62 points. With 80 clusters tested in every round, a few
+such splits add up. Other settings are affected less:
+[`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
+finds too many clusters in 9 of the 30 datasets with 20 clusters in 32
+dimensions, and in 14 of the 30 with 80 clusters in 8 dimensions, but
+mostly only one or two too many.
 
 ``` r
 
@@ -266,7 +278,13 @@ partition_quality(digit, fit$cluster)
 
 [`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
 finds 86 clusters with a partition quality of 0.182, compared to 69
-clusters and 0.196 in the paper.
+clusters and 0.196 in the paper. The differences listed below do not
+explain the gap:
+[`gmeans()`](https://m-muecke.github.io/gmeans/reference/gmeans.md)
+finds 80 clusters with `algorithm = "Lloyd"`, 88 with the paper’s
+correction and cutoff of the test statistic, and 81 with both. Since the
+number of examples does not match either, the paper may have used a
+different version of the data.
 
 The paper also clusters 6000 randomly chosen MNIST digits after a random
 projection to 50 dimensions, which is not repeated here.
@@ -283,13 +301,14 @@ differs from the paper in these details:
   corrected statistic is also compared to a slightly lower cutoff, 1.851
   instead of the paper’s 1.8692, since the p-value comes from the
   approximation of D’Agostino and Stephens (1986). The paper’s factor is
-  larger for small samples, which outweighs the lower cutoff, so its
-  test splits small clusters more readily: to split a cluster, the
-  uncorrected statistic has to exceed about 1.64 with 20 points and 1.75
-  with 50 points in the paper, but 1.77 and 1.82 here. Rerunning the
-  power study with the paper’s correction and cutoff lowers the type II
-  error at 50 points by about 0.05, which moves it further from the
-  paper’s figure, while the synthetic results barely change.
+  larger from 9 points on, which outweighs the lower cutoff up to about
+  300 points, so its test splits small clusters more readily: to split a
+  cluster, the uncorrected statistic has to exceed about 1.64 with 20
+  points and 1.75 with 50 points in the paper, but 1.77 and 1.82 here.
+  Rerunning the power study with the paper’s correction and cutoff
+  lowers the type II error at 50 points by about 0.05, which moves it
+  further from the paper’s figure, while the synthetic results barely
+  change.
 - Clusters with fewer than 8 points are not tested and therefore never
   split, since the p-value of the test requires at least 8 values.
 - k-means uses the Hartigan-Wong algorithm, the default of
